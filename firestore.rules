@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated admin
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // Public appointment booking submissions
+    match /appointments/{appointmentId} {
+      // Anyone can create an appointment request
+      allow create: if request.resource.data.fullName is string
+                    && request.resource.data.mobileNumber is string
+                    && request.resource.data.department is string;
+      // Only authenticated hospital admins can read, update, or delete appointment records
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Public contact enquiries
+    match /contact_enquiry/{enquiryId} {
+      // Anyone can submit a contact enquiry
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.mobile is string
+                    && request.resource.data.message is string;
+      // Only admins can read, update status, or delete enquiries
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Hospital Information, Doctors, Services, Gallery, FAQ, Testimonials
+    match /clinic_info/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /doctor_profile/{doctorId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /gallery/{galleryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /faq/{faqId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /homepage/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

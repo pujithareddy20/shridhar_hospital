@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="22" fill="#0f766e"/>
+  <circle cx="50" cy="50" r="38" fill="white" fill-opacity="0.15"/>
+  <!-- Hospital Cross -->
+  <path d="M42 26C42 23.7909 43.7909 22 46 22H54C56.2091 22 58 23.7909 58 26V42H74C76.2091 42 78 43.7909 78 46V54C78 56.2091 76.2091 58 74 58H58V74C58 76.2091 56.2091 78 54 78H46C43.7909 78 42 76.2091 42 74V58H26C23.7909 58 22 56.2091 22 54V46C22 43.7909 23.7909 42 26 42H42V26Z" fill="white"/>
+  <!-- Heartbeat accent -->
+  <path d="M30 50H40L44 40L48 58L54 44L58 54L62 50H70" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
