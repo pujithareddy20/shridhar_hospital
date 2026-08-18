@@ -19,7 +19,7 @@ export const ServiceManagement: React.FC = () => {
   const { refreshData } = useHospital();
 
   const { register, handleSubmit, reset, setValue, watch } = useForm<HospitalService>();
-  const imageValue = watch('imageUrl') || watch('image') || '';
+  const imageValue = watch('imageUrl') || '';
 
   const loadServices = async () => {
     const data = await DataService.getServices(false);
